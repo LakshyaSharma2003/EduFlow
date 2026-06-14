@@ -1,0 +1,118 @@
+@FinanceService_HostAddress = http://localhost:5004
+@token = PASTE_JWT_FROM_M1_HERE
+
+###
+# 1. Login on M1 first to get a JWT, then paste above.
+
+### Issue an invoice
+POST {{FinanceService_HostAddress}}/api/invoice
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "studentID": 1,
+  "amount": 50000,
+  "currency": "INR",
+  "dueDate": "2026-12-31T00:00:00Z",
+  "invoiceURI": null
+}
+
+### Get invoice by id
+GET {{FinanceService_HostAddress}}/api/invoice/1
+Authorization: Bearer {{token}}
+
+### Invoices for a student
+GET {{FinanceService_HostAddress}}/api/invoice/student/1
+Authorization: Bearer {{token}}
+
+### Unpaid invoices
+GET {{FinanceService_HostAddress}}/api/invoice/unpaid
+Authorization: Bearer {{token}}
+
+### Overdue invoices
+GET {{FinanceService_HostAddress}}/api/invoice/overdue
+Authorization: Bearer {{token}}
+
+### Update invoice
+PATCH {{FinanceService_HostAddress}}/api/invoice/1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "amount": 55000,
+  "status": "Issued"
+}
+
+### Soft-delete invoice
+DELETE {{FinanceService_HostAddress}}/api/invoice/1
+Authorization: Bearer {{token}}
+
+### Record a payment
+POST {{FinanceService_HostAddress}}/api/payment
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "invoiceID": 1,
+  "amount": 50000,
+  "method": "UPI"
+}
+
+### Get payment by id
+GET {{FinanceService_HostAddress}}/api/payment/1
+Authorization: Bearer {{token}}
+
+### Payments for an invoice
+GET {{FinanceService_HostAddress}}/api/payment/invoice/1
+Authorization: Bearer {{token}}
+
+### Refund a payment
+POST {{FinanceService_HostAddress}}/api/payment/1/refund
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "amount": 50000,
+  "reason": "Course withdrawal"
+}
+
+### Award a scholarship
+POST {{FinanceService_HostAddress}}/api/scholarship
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "studentID": 1,
+  "programName": "Merit Scholarship 2026",
+  "amount": 25000
+}
+
+### Get scholarship by id
+GET {{FinanceService_HostAddress}}/api/scholarship/1
+Authorization: Bearer {{token}}
+
+### Scholarships for a student
+GET {{FinanceService_HostAddress}}/api/scholarship/student/1
+Authorization: Bearer {{token}}
+
+### Update scholarship
+PATCH {{FinanceService_HostAddress}}/api/scholarship/1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "status": "Awarded",
+  "amount": 30000
+}
+
+### Soft-delete scholarship
+DELETE {{FinanceService_HostAddress}}/api/scholarship/1
+Authorization: Bearer {{token}}
+
+### M8 -> M4 summary endpoint (REQUIRED — M8 ReportingService consumes this)
+GET {{FinanceService_HostAddress}}/api/finance/summary
+Authorization: Bearer {{token}}
+
+### Summary filtered by date range
+GET {{FinanceService_HostAddress}}/api/finance/summary?from=2026-01-01&to=2026-12-31
+Authorization: Bearer {{token}}

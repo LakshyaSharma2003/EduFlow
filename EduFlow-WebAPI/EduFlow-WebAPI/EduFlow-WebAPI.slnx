@@ -1,0 +1,14 @@
+<Solution>
+<Project Path="EduFlow.Shared/EduFlow.Shared.csproj" />
+<Project Path="AttendanceTracking/AttendanceTracking.csproj" />
+<Project Path="FinanceService/FinanceService.csproj" />
+<Project Path="GradingService/GradingService.csproj" />
+<Project Path="IdentityService/IdentityService.csproj" />
+<Project Path="NotificationService/NotificationService.csproj" />
+<Project Path="ReportingService/ReportingService.csproj" />
+<Project Path="StudentService/StudentService.csproj" />
+<Project Path="CourseCatalogService/CourseCatalogService.csproj" />
+<Project Path="TimetableSchedulingService/TimetableSchedulingService.csproj" />
+<Project Path="EduFlowGateway/EduFlowGateway.csproj" Id="b9ac8668-adde-4202-9c56-1c1c5ad44ddf" />
+</Solution>
+ 

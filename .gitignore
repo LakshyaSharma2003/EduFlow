@@ -1,0 +1,59 @@
+# EduFlow repository ignore rules
+
+# Node / Angular
+node_modules/
+**/node_modules/
+dist/
+**/dist/
+.angular/
+**/.angular/
+coverage/
+**/coverage/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+*.tsbuildinfo
+
+# .NET build output
+bin/
+obj/
+**/[Bb]in/
+**/[Oo]bj/
+TestResults/
+*.coverage
+*.coveragexml
+*.nupkg
+*.snupkg
+packages/
+
+# Local config and secrets
+appsettings.Development.json
+appsettings.Local.json
+appsettings.*.local.json
+secrets.json
+.env
+.env.*
+!.env.example
+*.pfx
+*.key
+
+# Runtime logs
+Logs/
+logs/
+*.log
+
+# IDE and OS files
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+.DS_Store
+Thumbs.db
+
+# Misc generated output
+out/
+tmp/
+*.tmp

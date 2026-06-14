@@ -1,0 +1,62 @@
+@GradingService_HostAddress = http://localhost:5006
+
+### Swagger UI
+GET {{GradingService_HostAddress}}/swagger/v1/swagger.json
+Accept: application/json
+
+###
+### Record a grade (Faculty)
+POST {{GradingService_HostAddress}}/api/grades
+Content-Type: application/json
+Authorization: Bearer YOUR_JWT_HERE
+
+{
+    "enrollmentID": 1,
+    "marksObtained": 87.5,
+    "semester": "Semester 1"
+}
+
+###
+### Get GPA for a student
+GET {{GradingService_HostAddress}}/api/grades/gpa/1?enrollments=1,2,3
+Accept: application/json
+Authorization: Bearer YOUR_JWT_HERE
+
+###
+### Issue a transcript (Registrar)
+POST {{GradingService_HostAddress}}/api/transcripts
+Content-Type: application/json
+Authorization: Bearer YOUR_JWT_HERE
+
+{
+    "studentID": 1
+}
+
+###
+### Submit a grade-change request (Faculty)
+POST {{GradingService_HostAddress}}/api/grade-changes
+Content-Type: application/json
+Authorization: Bearer YOUR_JWT_HERE
+
+{
+    "gradeID": 1,
+    "newMarks": 92.0,
+    "reason": "Re-evaluation of question 4 found a marking error."
+}
+
+###
+### Decide on a pending change request (Registrar / DepartmentHead)
+POST {{GradingService_HostAddress}}/api/grade-changes/1/decide
+Content-Type: application/json
+Authorization: Bearer YOUR_JWT_HERE
+
+{
+    "decision": "Approved",
+    "comment": "Reviewed original answer sheet — change justified."
+}
+
+###
+### System-wide grade summary (consumed by ReportingService)
+GET {{GradingService_HostAddress}}/api/grading/summary
+Accept: application/json
+Authorization: Bearer YOUR_JWT_HERE

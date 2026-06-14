@@ -1,0 +1,6 @@
+@EduFlowGateway_HostAddress = http://localhost:5197
+
+GET {{EduFlowGateway_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
